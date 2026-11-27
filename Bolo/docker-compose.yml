@@ -7,7 +7,7 @@ services:
     volumes:
       - .:/app
       - gradle-cache:/root/.gradle
-    command: ./gradlew assembleDebug --no-daemon
+    command: sh -c "./gradlew assembleDebug --no-daemon && mkdir -p ./apk-output && cp app/build/outputs/apk/debug/app-debug.apk ./apk-output/app-debug.apk && echo '✅ APK saved to ./apk-output/app-debug.apk'"
 
 volumes:
   gradle-cache:
