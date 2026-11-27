@@ -117,6 +117,7 @@ fun OnboardingScreen(
             shape = RoundedCornerShape(14.dp),
             modifier = Modifier
                 .fillMaxWidth()
+                .padding(bottom = 100.dp)
                 .height(54.dp)
         ) {
             Text(

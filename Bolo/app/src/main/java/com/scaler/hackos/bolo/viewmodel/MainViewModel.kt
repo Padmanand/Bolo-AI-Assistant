@@ -73,7 +73,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
 
                 if (result is AiIntentResult.ShopOrderIntent) {
-                    var shopIntent = result as AiIntentResult.ShopOrderIntent
+                    val shopIntent = result
                     val currentCustomers = repository.dao.customersFlow.value
                     val currentProducts = repository.dao.productsFlow.value
                     val qLower = query.lowercase(Locale.ROOT)
@@ -96,7 +96,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     if (matchedCustomerName != null) {
                         val oldName = shopIntent.customerName
                         val newSummary = shopIntent.summaryText.replace(oldName, matchedCustomerName)
-                        shopIntent = shopIntent.copy(
+                        result = shopIntent.copy(
                             customerName = matchedCustomerName,
                             summaryText = newSummary
                         )
@@ -126,13 +126,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         }
                     }
 
-                    if (matchedItems.size > 0) {
-                        result = shopIntent.copy(
+                    if (matchedItems.size > 0 && result is AiIntentResult.ShopOrderIntent) {
+                        val activeShopIntent = result
+                        result = activeShopIntent.copy(
                             items = matchedItems,
-                            summaryText = "Catalogue Stock Order (${shopIntent.customerName}): ${matchedItems.size} items, Total ₹$grandTotal. Proceed to generate bill?"
+                            summaryText = "Catalogue Stock Order (${activeShopIntent.customerName}): ${matchedItems.size} items, Total ₹$grandTotal. Proceed to generate bill?"
                         )
-                    } else {
-                        result = shopIntent
                     }
                 }
 
@@ -155,12 +154,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun extractQtyFromSpeech(text: String): Double {
         val words = text.split(" ")
-        for (w in words) {
+        for (k in 0..words.lastIndex) {
+            val w = words.get(k)
             val d = w.toDoubleOrNull()
             if (d != null && d > 0.0 && d < 100.0) return d
             when (w) {
                 "ek", "one", "1", "एक", "ಒಂದು", "ஒன்று", "ఒకటి", "ondu", "ondru", "okati" -> return 1.0
-                "do", "two", "2", "दो", "ಎರಡು", "இரண்டு", "రెండు", "eradu", "irandu", "rendu" -> return 2.0
+                "do", "two", "2", "दो", "ಎರಡು", "இரண்டு", "ರెండు", "eradu", "irandu", "rendu" -> return 2.0
                 "teen", "three", "3", "तीन", "ಮೂರು", "மூன்று", "మూడు", "mooru", "moondru", "moodu" -> return 3.0
                 "chaar", "four", "4", "चार", "ನಾಲ್ಕು", "நான்கு", "నాలుగు", "naalku", "naangu", "naalugu" -> return 4.0
                 "paanch", "five", "5", "पांच", "ಐದು", "ಐందు", "ఐదు", "aidhu", "ainthu" -> return 5.0
@@ -265,6 +265,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     override fun onCleared() {
         super.onCleared()
-        voiceService.destroy()
+        repository.dao.refreshAllData()
     }
 }
