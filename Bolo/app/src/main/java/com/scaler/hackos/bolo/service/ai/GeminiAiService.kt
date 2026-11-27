@@ -19,7 +19,7 @@ class GeminiAiService {
     private val demoAiService = DemoAiService()
     private val gson = Gson()
 
-    private val defaultUserProvidedKey = "YOUR_GEMINI_API_KEY"
+    private val defaultUserProvidedKey = ""
     suspend fun generateResponse(
         query: String,
         language: Language,
