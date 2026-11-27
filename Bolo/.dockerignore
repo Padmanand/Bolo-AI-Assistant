@@ -1,0 +1,15 @@
+# Docker Ignore for BOLO Android Project
+.gradle/
+.idea/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.log
+.DS_Store
+.git/
+.gitignore
+.artifacts/
+capture/
+scratch/

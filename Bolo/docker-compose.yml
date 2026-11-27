@@ -1,0 +1,13 @@
+services:
+  bolo-android-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bolo_android_app
+    volumes:
+      - .:/app
+      - gradle-cache:/root/.gradle
+    command: ./gradlew assembleDebug --no-daemon
+
+volumes:
+  gradle-cache:

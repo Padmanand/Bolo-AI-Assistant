@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "95207135057",
+    "project_id": "com-scaler-hackos-bolo-c4a24",
+    "storage_bucket": "com-scaler-hackos-bolo-c4a24.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:95207135057:android:3ff37e37e9d64cad382570",
+        "android_client_info": {
+          "package_name": "com.scaler.hackos.bolo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "YOUR_GEMINI_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
